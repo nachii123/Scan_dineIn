@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/LoginScreen.css';
+import { useAuth } from '../context/AuthContext';
+import { login, sendOtp, verifyOtp } from '../services/authService';
 
 function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -10,6 +12,10 @@ function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
   const [loading, setLoading] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState('');
+  const [name, setName] = useState('');
+  const [error, setError] = useState('');
+
+  const { login: authenticateUser } = useAuth();
 
   const handlePhoneChange = (e) => {
     let value = e.target.value.replace(/\D/g, '');
@@ -19,40 +25,52 @@ function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
   };
 
   const handleSendOTP = async () => {
-    if (phoneNumber.length === 10) {
-      setLoading(true);
-      setTimeout(() => {
-        setOtpSent(true);
-        setLoading(false);
-      }, 1000);
+    if (phoneNumber.length !== 10) return;
+    setLoading(true);
+    setError('');
+    try {
+      await sendOtp(phoneNumber);
+      setOtpSent(true);
+    } catch (err) {
+      setError(err.message || 'Failed to send OTP. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleVerifyOTP = () => {
-    if (otp.length === 6) {
+  const handleVerifyOTP = async () => {
+    if (otp.length !== 6) return;
+    setLoading(true);
+    setError('');
+    try {
+      const response = await verifyOtp(phoneNumber, otp, name);
+      authenticateUser(response);
       onLoginSuccess();
-    } // Removed alert as per previous instructions
+    } catch (err) {
+      setError(err.message || 'Invalid OTP. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleEmailLogin = async () => {
     if (email && password) {
       setLoading(true);
-      setTimeout(() => {
+      setError('');
+      try {
+        const response = await login(email, password);
+        authenticateUser(response);
+        onLoginSuccess();
+      } catch (err) {
+        setError(err.message || 'Login failed. Please check your credentials.');
+      } finally {
         setLoading(false);
-        onLoginSuccess(); // Removed alert as per previous instructions
-      }, 1000);
+      }
     }
   };
 
   const handleGoogleLogin = () => {
     alert('Google login functionality would be integrated here');
-  };
-
-  const formatPhoneNumber = (value) => {
-    if (value.length === 10) {
-      return `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6)}`;
-    }
-    return value;
   };
 
   return (
@@ -93,11 +111,12 @@ function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
 
             {activeTab === 'otp' && (
               <div className="tab-content">
+                {error && <div className="login-error-banner">{error}</div>}
                 {!otpSent ? (
                   <>
                     <label htmlFor="phone" className="form-label">MOBILE NUMBER</label>
                     <div className="phone-input-wrapper">
-                      <span className="country-code">+1</span>
+                      <span className="country-code">+91</span>
                       <input
                         id="phone"
                         type="tel"
@@ -109,9 +128,6 @@ function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
                         inputMode="numeric"
                       />
                     </div>
-                    {phoneNumber.length === 10 && (
-                      <p className="formatted-phone">+1 {formatPhoneNumber(phoneNumber)}</p>
-                    )}
                     <button
                       className="send-otp-btn"
                       onClick={handleSendOTP}
@@ -122,7 +138,16 @@ function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
                   </>
                 ) : (
                   <>
-                    <p className="otp-sent-message">OTP sent to +1 {formatPhoneNumber(phoneNumber)}</p>
+                    <p className="otp-sent-message">OTP sent to +91 {phoneNumber}</p>
+                    <label htmlFor="name" className="form-label">YOUR NAME</label>
+                    <input
+                      id="name"
+                      type="text"
+                      placeholder="Enter your name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="form-input"
+                    />
                     <label htmlFor="otp" className="form-label">ENTER OTP</label>
                     <input
                       id="otp"
@@ -137,15 +162,17 @@ function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
                     <button
                       className="send-otp-btn"
                       onClick={handleVerifyOTP}
-                      disabled={otp.length !== 6}
+                      disabled={otp.length !== 6 || loading}
                     >
-                      Verify OTP
+                      {loading ? 'Verifying...' : 'Verify OTP'}
                     </button>
                     <button
                       className="resend-otp-btn"
                       onClick={() => {
                         setOtpSent(false);
                         setOtp('');
+                        setName('');
+                        setError('');
                       }}
                     >
                       Resend OTP
@@ -157,11 +184,12 @@ function LoginScreen({ theme, onNavigateToRegister, onLoginSuccess }) {
 
             {activeTab === 'password' && (
               <div className="tab-content">
-                <label htmlFor="email" className="form-label">EMAIL ADDRESS</label>
+                {error && <div className="login-error-banner">{error}</div>}
+                <label htmlFor="email" className="form-label">EMAIL OR MOBILE</label>
                 <input
                   id="email"
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder="Enter email or mobile number"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="form-input"

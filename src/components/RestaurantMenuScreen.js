@@ -1,4 +1,6 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ChevronLeft } from 'lucide-react';
 import '../styles/RestaurantMenuScreen.css';
 
 const MENU_DATA = {
@@ -18,13 +20,14 @@ const MENU_DATA = {
 };
 
 function RestaurantMenuScreen({ theme, restaurant, cart, onAddToCart, onRemoveFromCart, onBack, onNavigateToCart, onNavigateToHome, onNavigateToProfile, onNavigateToExplore, cartCount }) {
+  const navigate = useNavigate();
   const items = MENU_DATA[restaurant?.id] || [];
   const cartTotal = Object.values(cart).reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   return (
     <div className={`menu-container ${theme}-mode`}>
       <header className="menu-header">
-        <button className="back-btn" onClick={onBack}>←</button>
+        <button className="back-btn" onClick={onBack}><ChevronLeft size={22} /></button>
         <div className="header-info">
           <h1>{restaurant?.name}</h1>
           <p>Menu Selection</p>
@@ -36,12 +39,12 @@ function RestaurantMenuScreen({ theme, restaurant, cart, onAddToCart, onRemoveFr
           {items.map(item => {
             const qty = cart[item.id]?.quantity || 0;
             return (
-              <div key={item.id} className="menu-item-card">
+              <div key={item.id} className="menu-item-card" onClick={() => navigate(`/restaurant/${restaurant?.id || 1}/food/${item.id}`)} style={{ cursor: 'pointer' }}>
                 <div className="item-info">
                   <h3>{item.name}</h3>
                   <p className="price">${item.price}</p>
                   <p className="desc">{item.desc}</p>
-                  <div className="qty-controls">
+                  <div className="qty-controls" onClick={(e) => e.stopPropagation()}>
                     <button 
                       className="qty-btn minus" 
                       onClick={() => onRemoveFromCart(item.id)}
@@ -55,7 +58,7 @@ function RestaurantMenuScreen({ theme, restaurant, cart, onAddToCart, onRemoveFr
                   </div>
                 </div>
                 <div className="item-image">
-                  <img src={item.image} alt={item.name} />
+                  <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                 </div>
               </div>
             );

@@ -1,0 +1,158 @@
+/* Bottom sheet overlay */
+.qrs-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: qrs-fade-in 0.2s ease;
+}
+
+@keyframes qrs-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.qrs-sheet {
+  background: var(--bg-color);
+  border-radius: 24px 24px 0 0;
+  padding: 0.8rem 1.4rem 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  animation: qrs-slide-up 0.3s ease;
+}
+
+@keyframes qrs-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.qrs-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 2px;
+  margin: 0 auto 1.2rem;
+}
+
+.qrs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.qrs-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.qrs-close {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrs-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.4rem;
+}
+
+/* ── Static QR frame preview ─────────────────── */
+.qrs-frame-preview {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border-radius: 16px;
+}
+
+.qrs-frame-icon {
+  font-size: 5rem;
+  opacity: 0.25;
+}
+
+/* ── Corner brackets ──────────────────────────── */
+.qrs-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: var(--accent-color);
+  border-style: solid;
+  z-index: 2;
+}
+
+.qrs-corner-tl { top: 12px;    left: 12px;    border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+.qrs-corner-tr { top: 12px;    right: 12px;   border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+.qrs-corner-bl { bottom: 12px; left: 12px;    border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+.qrs-corner-br { bottom: 12px; right: 12px;   border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+
+/* ── Scan line animation ──────────────────────── */
+.qrs-scan-line {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  box-shadow: 0 0 8px var(--accent-color);
+  z-index: 3;
+  animation: qrs-scan 2.4s ease-in-out infinite;
+}
+
+@keyframes qrs-scan {
+  0%   { top: 12px;              opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: calc(100% - 12px); opacity: 0; }
+}
+
+/* ── Error message ────────────────────────────── */
+.qrs-error {
+  font-size: 0.82rem;
+  color: #e74c3c;
+  text-align: center;
+  margin: 0 0 0.6rem;
+  background: rgba(231, 76, 60, 0.08);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  width: 100%;
+}
+
+/* ── Capture button ───────────────────────────── */
+.qrs-capture-btn {
+  width: 100%;
+  padding: 0.95rem;
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-family);
+}
+
+/* ── Hint text ────────────────────────────────── */
+.qrs-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.8rem;
+}

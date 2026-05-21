@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+import { ChevronLeft } from 'lucide-react';
 import '../styles/RegisterScreen.css';
+import { useAuth } from '../context/AuthContext';
+import { register } from '../services/authService';
 
 function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
   const [formData, setFormData] = useState({
@@ -15,6 +18,8 @@ function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const { login: authenticateUser } = useAuth();
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -22,6 +27,7 @@ function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
       ...formData,
       [name]: type === 'checkbox' ? checked : value,
     });
+    setSubmitError('');
     // Clear error for this field when user starts typing
     if (errors[name]) {
       setErrors({ ...errors, [name]: '' });
@@ -33,6 +39,7 @@ function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
     if (value.length <= 10) {
       setFormData({ ...formData, phoneNumber: value });
     }
+    setSubmitError('');
     if (errors.phoneNumber) {
       setErrors({ ...errors, phoneNumber: '' });
     }
@@ -85,11 +92,17 @@ function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
     }
 
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false); // Removed alert as per previous instructions
+    setSubmitError('');
+
+    try {
+      const response = await register({
+        name: formData.fullName.trim(),
+        mobile: formData.phoneNumber.trim(),
+        email: formData.email.trim(),
+        password: formData.password,
+      });
+      authenticateUser(response);
       onRegisterSuccess();
-      // Reset form
       setFormData({
         fullName: '',
         email: '',
@@ -98,7 +111,11 @@ function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
         confirmPassword: '',
         agreeToTerms: false,
       });
-    }, 1500);
+    } catch (err) {
+      setSubmitError(err.message || 'Registration failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const formatPhoneNumber = (value) => {
@@ -117,7 +134,7 @@ function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
           {/* Header */}
           <div className="register-header">
             <button className="back-button" onClick={onNavigateToLogin} aria-label="Back to login">
-              ← Back
+              <ChevronLeft size={16} /> Back
             </button>
             <h1 className="register-title">Create Account</h1>
             <p className="register-subtitle">Join ScanDine today</p>
@@ -125,6 +142,8 @@ function RegisterScreen({ theme, onNavigateToLogin, onRegisterSuccess }) {
 
           {/* Registration Form */}
           <form className="register-form" onSubmit={handleSignUp}>
+            {submitError && <div className="register-error-banner">{submitError}</div>}
+
             {/* Full Name */}
             <div className="form-group">
               <label htmlFor="fullName" className="form-label">FULL NAME</label>

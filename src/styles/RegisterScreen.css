@@ -29,34 +29,38 @@
   --touch-target: 2.75rem;       /* 44px minimum */
 
   /* Colors */
-  --primary-accent: #ff5733;
-  --primary-light: #ff7043;
-  --error-color: #d32f2f;
-  --success-color: #388e3c;
+  --primary-accent: #2D5A27;
+  --primary-light:  #4A8B3F;
+  --error-color:    #c62828;
+  --success-color:  #2D5A27;
 }
 
 /* ========== DARK MODE THEME ========== */
 .register-container.dark-mode {
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.8);
-  --text-tertiary: rgba(255, 255, 255, 0.6);
-  --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  --bg-secondary: rgba(255, 255, 255, 0.08);
-  --bg-tertiary: rgba(255, 255, 255, 0.04);
-  --border-color: rgba(255, 255, 255, 0.15);
-  --border-light: rgba(255, 255, 255, 0.1);
+  --text-primary:   #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-tertiary:  rgba(255, 255, 255, 0.42);
+  --bg-primary:     linear-gradient(140deg, #0F1115 0%, #151821 100%);
+  --bg-secondary:   rgba(255, 138, 61, 0.08);
+  --bg-tertiary:    rgba(255, 138, 61, 0.04);
+  --border-color:   rgba(255, 255, 255, 0.10);
+  --border-light:   rgba(255, 255, 255, 0.06);
+  --primary-accent: #FF8A3D;
+  --primary-light:  #F5B041;
 }
 
 /* ========== LIGHT MODE THEME ========== */
 .register-container.light-mode {
-  --text-primary: #000000;
-  --text-secondary: rgba(0, 0, 0, 0.8);
-  --text-tertiary: rgba(0, 0, 0, 0.6);
-  --bg-primary: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
-  --bg-secondary: rgba(0, 0, 0, 0.04);
-  --bg-tertiary: rgba(0, 0, 0, 0.02);
-  --border-color: rgba(0, 0, 0, 0.1);
-  --border-light: rgba(0, 0, 0, 0.05);
+  --text-primary:   #121212;
+  --text-secondary: #333333;
+  --text-tertiary:  #666666;
+  --bg-primary:     linear-gradient(140deg, #FFFFFF 0%, #F1F8E9 100%);
+  --bg-secondary:   #F1F8E9;
+  --bg-tertiary:    #F8FBF6;
+  --border-color:   #C8E6C9;
+  --border-light:   #DFF0D8;
+  --primary-accent: #2D5A27;
+  --primary-light:  #4A8B3F;
 }
 
 /* ========== CONTAINER & LAYOUT ========== */
@@ -80,17 +84,18 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(circle at 20% 50%, rgba(255, 87, 51, 0.15) 0%, transparent 50%),
-              radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.1) 0%, transparent 50%);
-  backdrop-filter: blur(100px);
   pointer-events: none;
   z-index: 1;
 }
 
+.register-container.dark-mode .background-blur {
+  background: radial-gradient(circle at 20% 30%, rgba(255, 138, 61, 0.08) 0%, transparent 55%),
+              radial-gradient(circle at 80% 80%, rgba(245, 176, 65, 0.05) 0%, transparent 50%);
+}
+
 .register-container.light-mode .background-blur {
-  background: radial-gradient(circle at 20% 50%, rgba(255, 87, 51, 0.05) 0%, transparent 50%),
-              radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.05) 0%, transparent 50%);
-  backdrop-filter: blur(50px);
+  background: radial-gradient(circle at 15% 40%, rgba(45, 90, 39, 0.06) 0%, transparent 55%),
+              radial-gradient(circle at 85% 75%, rgba(124, 179, 66, 0.06) 0%, transparent 50%);
 }
 
 /* Scrollable Area */
@@ -112,12 +117,12 @@
 }
 
 .register-container.dark-mode .register-scroll-area::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 138, 61, 0.3);
   border-radius: 2px;
 }
 
 .register-container.light-mode .register-scroll-area::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(45, 90, 39, 0.15);
   border-radius: 2px;
 }
 
@@ -228,7 +233,7 @@
 
 .form-input:focus {
   border-color: var(--primary-accent);
-  background: rgba(255, 87, 51, 0.08);
+  box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.10);
 }
 
 .form-input.error {
@@ -296,15 +301,11 @@
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-sm);
   text-align: center;
-  background: rgba(255, 87, 51, 0.1);
-  color: #ff9966;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--primary-accent);
   font-weight: 600;
   line-height: 1.4;
-}
-
-.register-container.light-mode .formatted-phone {
-  background: rgba(255, 87, 51, 0.08);
-  color: #d32f2f;
 }
 
 /* Password Input Wrapper */
@@ -359,6 +360,18 @@
   margin: -var(--spacing-sm) 0 0 0;
   line-height: 1.4;
   font-weight: 500;
+}
+
+.register-error-banner {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(198, 40, 40, 0.22);
+  border-radius: var(--radius-md);
+  background: rgba(198, 40, 40, 0.08);
+  color: var(--error-color);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 /* ========== CHECKBOX STYLING ========== */
@@ -439,7 +452,7 @@
   font-family: inherit;
   background: linear-gradient(135deg, var(--primary-accent) 0%, var(--primary-light) 100%);
   color: white;
-  box-shadow: 0 4px 15px rgba(255, 87, 51, 0.3);
+  box-shadow: 0 4px 15px rgba(45, 90, 39, 0.22);
 }
 
 .signup-btn:active:not(:disabled) {

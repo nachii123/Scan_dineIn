@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import '../styles/ProfileScreen.css';
+import { useAuth } from '../context/AuthContext';
+import { getCustomerDetails } from '../services/customerService';
 
 // Dummy Data
 const USER_PROFILE = {
@@ -16,7 +18,41 @@ const ACCOUNT_OPTIONS = [
   { id: 3, icon: '⚙️', title: 'Settings', subtitle: 'App preferences and notifications' },
 ];
 
-function ProfileScreen({ theme, onNavigateToHome, onNavigateToCart, cartCount }) {
+function ProfileScreen({ theme, onNavigateToHome, onNavigateToCart, cartCount, toggleTheme }) {
+  const { user: authUser, logout } = useAuth();
+  const [customer, setCustomer] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [expandedOption, setExpandedOption] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      if (!authUser?.mobile) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        setLoading(true);
+        const response = await getCustomerDetails(authUser.mobile);
+        if (response.status === 'success') {
+          setCustomer(response.data);
+        }
+      } catch (err) {
+        console.error("Profile Fetch Error:", err);
+        setError(err.message || 'Could not load profile details');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, [authUser]);
+
+  const handleOptionClick = (optionId) => {
+    setExpandedOption(expandedOption === optionId ? null : optionId);
+  };
+
   return (
     <div className={`profile-container ${theme}-mode`}>
       {/* Header Section */}
@@ -34,11 +70,17 @@ function ProfileScreen({ theme, onNavigateToHome, onNavigateToCart, cartCount })
         {/* Profile Section */}
         <section className="profile-info-section">
           <div className="profile-image-wrapper">
-            <img src={USER_PROFILE.profileImage} alt="Profile" className="profile-image" />
+            <img src={authUser?.profileImage || USER_PROFILE.profileImage} alt="Profile" className="profile-image" />
             <button className="edit-avatar-btn" aria-label="Edit profile picture">✏️</button>
           </div>
-          <h1 className="user-name">{USER_PROFILE.name}</h1>
-          <p className="user-subtitle">Gourmet Member since {USER_PROFILE.memberSince}</p>
+          {loading ? (
+            <p className="loading-text">Loading profile...</p>
+          ) : (
+            <>
+              <h1 className="user-name">{customer?.name || authUser?.name || 'User'}</h1>
+              <p className="user-subtitle">Gourmet Member since {USER_PROFILE.memberSince}</p>
+            </>
+          )}
         </section>
 
         {/* Loyalty Rewards Card */}
@@ -51,18 +93,50 @@ function ProfileScreen({ theme, onNavigateToHome, onNavigateToCart, cartCount })
           <p className="loyalty-helper-text">You are a {USER_PROFILE.loyaltyLevel} member!</p>
         </section>
 
+        {/* Preferences Section */}
+        <section className="account-overview-section">
+          <h2 className="section-title">PREFERENCES</h2>
+          <div className="account-options-list">
+            <div className="account-option-item">
+              <div className="option-icon-box">
+                <span className="option-icon">{theme === 'dark' ? '🌙' : '☀️'}</span>
+              </div>
+              <div className="option-details">
+                <h3 className="option-title">Dark Mode</h3>
+                <p className="option-subtitle">Adjust app appearance</p>
+              </div>
+              <div className="theme-toggle-switch" onClick={toggleTheme}>
+                <div className={`switch-slider ${theme === 'dark' ? 'active' : ''}`}></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Account Overview Section */}
         <section className="account-overview-section">
           <h2 className="section-title">ACCOUNT OVERVIEW</h2>
+          {error && <div className="error-banner">{error}</div>}
           <div className="account-options-list">
             {ACCOUNT_OPTIONS.map(option => (
-              <div key={option.id} className="account-option-item">
+              <div 
+                key={option.id} 
+                className={`account-option-item ${expandedOption === option.id ? 'expanded' : ''}`}
+                onClick={() => handleOptionClick(option.id)}
+              >
                 <div className="option-icon-box">
                   <span className="option-icon">{option.icon}</span>
                 </div>
                 <div className="option-details">
                   <h3 className="option-title">{option.title}</h3>
-                  <p className="option-subtitle">{option.subtitle}</p>
+                  {option.id === 1 && customer && expandedOption === 1 ? (
+                    <div className="personal-details-sub">
+                      <p className="detail-row"><span>Name:</span> {customer.name}</p>
+                      <p className="detail-row"><span>Email:</span> {customer.email}</p>
+                      <p className="detail-row"><span>Mobile:</span> {customer.mobile}</p>
+                    </div>
+                  ) : (
+                    <p className="option-subtitle">{option.subtitle}</p>
+                  )}
                 </div>
                 <span className="option-arrow">›</span>
               </div>
@@ -72,7 +146,7 @@ function ProfileScreen({ theme, onNavigateToHome, onNavigateToCart, cartCount })
 
         {/* Logout Section */}
         <section className="logout-section">
-          <button className="logout-btn">
+          <button className="logout-btn" onClick={logout}>
             <span className="logout-icon">🚪</span>
             LOGOUT
           </button>

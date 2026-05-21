@@ -4,6 +4,65 @@
   box-sizing: border-box;
 }
 
+@keyframes imgFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes app-spin {
+  to { transform: rotate(360deg); }
+}
+
+img {
+  animation: imgFadeIn 0.25s ease-in;
+  will-change: opacity;
+}
+
+/* ── GLOBAL LOADER ── */
+.app-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 3rem 1rem;
+  width: 100%;
+}
+
+.app-loader-fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-color);
+}
+
+.app-loader-ring {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  animation: app-spin 0.75s linear infinite;
+  will-change: transform;
+}
+
+.app-loader-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ── GLOBAL BACK BUTTON ── */
+[class$="-back-btn"],
+[class*="-back-btn"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -27,20 +86,84 @@ body,
   margin: 0;
   padding: 0;
 }
+
+/* ── LIGHT MODE (default) ── */
 :root {
-  --bg-color: #ffffff;
-  --text-color: #121212;
-  --card-bg: #ffffff;
-  --border-color: #f0f0f0;
+  --bg-color:        #FFFFFF;
+  --bg-subtle:       #F8FBF6;
+  --card-bg:         #FFFFFF;
+  --card-tint:       #F1F8E9;
+  --text-color:      #121212;
+  --text-secondary:  #555555;
+  --border-color:    #DFF0D8;
+  --accent-color:    #2D5A27;
+  --accent-mid:      #4A8B3F;
+  --accent-light:    #7CB342;
+  --accent-bg:       #F1F8E9;
+  --accent-shadow:   rgba(45, 90, 39, 0.18);
+  --font-family:     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
 }
 
+/* ── DARK MODE ── */
 body.dark-mode {
-  --bg-color: #121212; /* Ensure this is set! */
-  --text-color: #f5f5f5;
-  --card-bg: #1A1A1A; /* Add this for dark mode */
-  background-color: var(--bg-color);
+  --bg-color:        #0F1115;
+  --bg-subtle:       #151821;
+  --card-bg:         #1B1F2A;
+  --card-tint:       #1E222E;
+  --text-color:      #FFFFFF;
+  --text-secondary:  #A1A1AA;
+  --text-muted:      #71717A;
+  --border-color:    rgba(255, 255, 255, 0.08);
+  --accent-color:    #FF8A3D;
+  --accent-mid:      #F5B041;
+  --accent-light:    #FFB067;
+  --accent-bg:       rgba(255, 138, 61, 0.18);
+  --accent-shadow:   rgba(255, 138, 61, 0.25);
+  --card-shadow:     0 8px 32px rgba(0, 0, 0, 0.35);
+
+  background: linear-gradient(180deg, #0F1115 0%, #151821 45%, #1B1F2A 100%);
+  min-height: 100vh;
 }
+
 .dark-mode {
   background-color: var(--bg-color);
   color: var(--text-color);
+}
+
+/* ── Dark mode: frosted bottom navigation ── */
+body.dark-mode .bottom-nav {
+  background: rgba(15, 17, 21, 0.94) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ── Dark mode: frosted sticky headers ── */
+body.dark-mode .cart-header,
+body.dark-mode .ot-header,
+body.dark-mode .mos-header,
+body.dark-mode .bill-header,
+body.dark-mode .rd-header,
+body.dark-mode .bdi-header,
+body.dark-mode .ras-screen > header {
+  background: rgba(21, 24, 33, 0.92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ── Dark mode: card depth + border ── */
+body.dark-mode [class$="-card"],
+body.dark-mode [class*="-card"]:not([class*="ras-action-card"]) {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Dark mode: active/selected state glow ── */
+body.dark-mode .nav-item.active,
+body.dark-mode [class*="active"] > [class*="-icon"],
+body.dark-mode [class*="chip-active"],
+body.dark-mode [class*="tab-active"] {
+  text-shadow: 0 0 12px rgba(255, 138, 61, 0.4);
 }

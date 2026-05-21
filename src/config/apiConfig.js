@@ -1,0 +1,26 @@
+export const BASE_URL = "https://scan-dine-backend-1.onrender.com";
+
+export const API_ENDPOINTS = {
+  LOGIN: "/dine_in_customer/api/auth/login",
+  REGISTER: "/dine_in_customer/api/auth/register",
+  OTP_SEND: "/dine_in_customer/api/auth/otp/send",
+  OTP_VERIFY: "/dine_in_customer/api/auth/otp/verify",
+  GET_CUSTOMER: (mobile) => `/dine_in_customer/api/customers/${mobile}`,
+  GET_RESTAURANTS: "/dine_in_customer/api/v1/restaurants",
+  GET_RESTAURANT: (slug) => `/dine_in_customer/api/restaurants/${slug}`,
+  GET_CATEGORIES: (restaurantId) => `/dine_in_customer/api/v1/restaurants/menu/categories?restaurantId=${restaurantId}`,
+  GET_MENU_ITEMS: (restaurantId, categoryId) => `/dine_in_customer/api/v1/restaurants/menu/items?restaurantId=${restaurantId}&categoryId=${categoryId}`,
+  GET_TABLE_DETAILS: (tableId, restaurantId) => `/dine_in_customer/api/v1/tables/${tableId}/status?restaurantId=${restaurantId}`,
+  PLACE_ORDER: "/dine_in_customer/api/v1/tables/order",
+  GET_ORDER_DETAILS: (orderId) => `/dine_in_customer/api/v1/tables/orders/${orderId}`,
+  GET_MY_ORDERS: (restaurantId) => `/dine_in_customer/api/v1/tables/my-orders?restaurantId=${restaurantId}`,
+  REQUEST_BILL: (sessionId, restaurantId) => `/dine_in_customer/api/v1/tables/session/${sessionId}/bill-request?restaurantId=${restaurantId}`,
+  GET_RESTAURANT_TABLES: (restaurantId) => `/dine_in_customer/api/v1/tables/available?restaurantId=${restaurantId}`,
+  SCAN_TABLE: "/dine_in_customer/api/v1/tables/scan",
+  CART_ADD: "/dine_in_customer/api/v1/cart/add",
+  CART_GET_SESSION: (sessionId, restaurantId) => `/dine_in_customer/api/v1/cart/${sessionId}?restaurantId=${restaurantId}`,
+  CART_GET_RESTAURANT: (restaurantId) => `/dine_in_customer/api/v1/cart/restaurant/${restaurantId}`,
+  CART_UPDATE_ITEM: (cartItemId) => `/dine_in_customer/api/v1/cart/items/${cartItemId}`,
+  CART_REMOVE_ITEM: (cartItemId) => `/dine_in_customer/api/v1/cart/items/${cartItemId}`,
+  CART_CLEAR: (sessionId, restaurantId) => `/dine_in_customer/api/v1/cart/${sessionId}?restaurantId=${restaurantId}`,
+};

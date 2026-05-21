@@ -1,52 +1,25 @@
-/* ProfileScreen.css */
-
-:root {
-  --profile-bg-color: #0D0D0D;
-  --profile-card-bg: #1A1A1A;
-  --profile-accent-color: #FF6B6B; /* Soft Red / Coral */
-  --profile-text-primary: #FFFFFF;
-  --profile-text-secondary: #A0A0A0;
-  --profile-dark-grey: #333333;
-  --profile-border-radius: 16px;
-  --profile-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  --profile-glow: 0 0 10px rgba(255, 107, 107, 0.5);
-}
+/* ProfileScreen.css — Green Design System */
 
 .profile-container {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background-color: var(--profile-bg-color);
-  color: var(--profile-text-primary);
+  background-color: var(--bg-color);
+  color: var(--text-color);
   overflow: hidden;
-  font-family: 'Arial', sans-serif; /* Example font */
+  font-family: var(--font-family);
 }
 
-/* Light mode specific adjustments */
-.light-mode.profile-container {
-  --profile-bg-color: #ffffff;
-  --profile-card-bg: #ffffff;
-  --profile-text-primary: #121212;
-  --profile-text-secondary: #666666;
-  --profile-dark-grey: #f5f5f5;
-  --profile-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-/* Dark mode specific adjustments */
-.dark-mode.profile-container {
-  background-color: var(--profile-bg-color);
-  color: var(--profile-text-primary);
-}
-
-/* Header Section */
+/* ── HEADER ── */
 .profile-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.5rem;
-  background-color: var(--profile-card-bg);
-  box-shadow: var(--profile-shadow);
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   z-index: 10;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .header-left {
@@ -55,34 +28,33 @@
   gap: 0.5rem;
 }
 
-.app-logo {
-  font-size: 1.5rem;
-}
+.app-logo { font-size: 1.5rem; }
 
 .app-name {
   font-size: 1.2rem;
   font-weight: bold;
+  color: var(--accent-color);
 }
 
 .table-badge {
-  background-color: var(--profile-accent-color);
-  color: var(--profile-text-primary);
+  background-color: var(--accent-color);
+  color: #FFFFFF;
   padding: 0.4rem 0.8rem;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
-  box-shadow: var(--profile-glow);
 }
 
-/* Scrollable Content Area */
+/* ── SCROLL CONTENT ── */
 .profile-scroll-content {
   flex: 1;
   overflow-y: auto;
   padding: 1.5rem;
-  padding-bottom: 80px; /* Space for potential bottom nav or just padding */
+  padding-bottom: 80px;
+  background-color: var(--bg-subtle, var(--bg-color));
 }
 
-/* Profile Info Section */
+/* ── PROFILE INFO ── */
 .profile-info-section {
   display: flex;
   flex-direction: column;
@@ -103,16 +75,16 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--profile-accent-color);
-  box-shadow: var(--profile-glow);
+  border: 3px solid var(--accent-color);
+  box-shadow: 0 0 0 4px var(--accent-bg);
 }
 
 .edit-avatar-btn {
   position: absolute;
   bottom: 0;
   right: 0;
-  background-color: var(--profile-accent-color);
-  color: var(--profile-text-primary);
+  background-color: var(--accent-color);
+  color: #FFFFFF;
   border: none;
   border-radius: 50%;
   width: 30px;
@@ -122,50 +94,51 @@
   justify-content: center;
   font-size: 0.9rem;
   cursor: pointer;
-  box-shadow: var(--profile-shadow);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s ease;
 }
 
-.edit-avatar-btn:hover {
-  transform: scale(1.1);
-}
+.edit-avatar-btn:hover { transform: scale(1.1); }
 
 .user-name {
   font-size: 1.8rem;
   font-weight: bold;
   margin-bottom: 0.3rem;
+  color: var(--text-color);
 }
 
 .user-subtitle {
   font-size: 0.9rem;
-  color: var(--profile-text-secondary);
+  color: var(--text-secondary);
 }
 
-/* Loyalty Card */
+/* ── LOYALTY CARD ── */
 .loyalty-card {
-  background-color: var(--profile-card-bg);
-  border-radius: var(--profile-border-radius);
+  background-color: var(--card-bg);
+  border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: var(--profile-shadow);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
 }
 
 .loyalty-title {
   font-size: 0.8rem;
-  color: var(--profile-text-secondary);
+  color: var(--text-secondary);
   text-transform: uppercase;
+  letter-spacing: 0.5px;
   margin-bottom: 0.5rem;
 }
 
 .loyalty-points {
   font-size: 2.2rem;
   font-weight: bold;
-  color: var(--profile-accent-color);
+  color: var(--accent-color);
   margin-bottom: 1rem;
 }
 
 .progress-bar-wrapper {
-  background-color: var(--profile-dark-grey);
+  background-color: var(--border-color);
   height: 8px;
   border-radius: 4px;
   overflow: hidden;
@@ -174,26 +147,26 @@
 
 .progress-bar-fill {
   height: 100%;
-  background-color: var(--profile-accent-color);
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
   border-radius: 4px;
   transition: width 0.5s ease-in-out;
 }
 
 .loyalty-helper-text {
   font-size: 0.8rem;
-  color: var(--profile-text-secondary);
+  color: var(--text-secondary);
 }
 
-/* Account Overview Section */
-.account-overview-section {
-  margin-bottom: 2rem;
-}
+/* ── ACCOUNT OVERVIEW ── */
+.account-overview-section { margin-bottom: 2rem; }
 
 .section-title {
   font-size: 0.8rem;
-  color: var(--profile-text-secondary);
+  color: var(--text-secondary);
   text-transform: uppercase;
+  letter-spacing: 0.5px;
   margin-bottom: 1rem;
+  font-weight: 700;
 }
 
 .account-options-list {
@@ -205,20 +178,22 @@
 .account-option-item {
   display: flex;
   align-items: center;
-  background-color: var(--profile-card-bg);
-  border-radius: var(--profile-border-radius);
+  background-color: var(--card-bg);
+  border-radius: 16px;
   padding: 1rem;
-  box-shadow: var(--profile-shadow);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .account-option-item:hover {
-  background-color: #2a2a2a; /* Slightly lighter on hover */
+  border-color: var(--accent-color);
+  background-color: var(--accent-bg);
 }
 
 .option-icon-box {
-  background-color: var(--profile-dark-grey);
+  background-color: var(--accent-bg);
   border-radius: 8px;
   width: 40px;
   height: 40px;
@@ -227,37 +202,93 @@
   justify-content: center;
   font-size: 1.2rem;
   margin-right: 1rem;
+  flex-shrink: 0;
 }
 
-.option-details {
-  flex: 1;
-}
+.option-details { flex: 1; }
 
 .option-title {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.2rem;
+  color: var(--text-color);
 }
 
 .option-subtitle {
   font-size: 0.8rem;
-  color: var(--profile-text-secondary);
+  color: var(--text-secondary);
+}
+
+/* ── PERSONAL DETAILS ── */
+.personal-details-sub {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  animation: profileFadeIn 0.3s ease;
+}
+
+.detail-row {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.detail-row span {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+@keyframes profileFadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .option-arrow {
   font-size: 1.2rem;
-  color: var(--profile-accent-color);
+  color: var(--accent-color);
 }
 
-/* Logout Section */
-.logout-section {
-  text-align: center;
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle-switch {
+  width: 44px;
+  height: 24px;
+  background-color: var(--border-color);
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
 }
+
+.switch-slider {
+  width: 18px;
+  height: 18px;
+  background-color: var(--text-secondary);
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.switch-slider.active {
+  transform: translateX(20px);
+  background-color: var(--accent-color);
+}
+
+/* ── LOGOUT ── */
+.logout-section { text-align: center; }
 
 .logout-btn {
   background-color: transparent;
-  border: 1px solid var(--profile-accent-color);
-  color: var(--profile-accent-color);
+  border: 1.5px solid var(--accent-color);
+  color: var(--accent-color);
   padding: 0.8rem 2rem;
   border-radius: 50px;
   font-size: 1rem;
@@ -270,24 +301,22 @@
 }
 
 .logout-btn:hover {
-  background-color: var(--profile-accent-color);
-  color: var(--profile-text-primary);
+  background-color: var(--accent-color);
+  color: #FFFFFF;
 }
 
-.logout-icon {
-  font-size: 1.2rem;
-}
+.logout-icon { font-size: 1.2rem; }
 
-/* Bottom Nav */
+/* ── BOTTOM NAV ── */
 .bottom-nav {
   position: fixed;
   bottom: 0;
   width: 100%;
   display: flex;
   justify-content: space-around;
-  background: var(--profile-card-bg);
+  background: var(--card-bg);
   padding: 0.8rem 0;
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--border-color);
   z-index: 100;
 }
 
@@ -296,33 +325,39 @@
   flex-direction: column;
   align-items: center;
   font-size: 0.65rem;
-  color: var(--profile-text-secondary);
+  color: var(--text-secondary);
   gap: 2px;
+  position: relative;
+  cursor: pointer;
 }
 
-.nav-item { position: relative; } /* Added for cart badge positioning */
+.nav-item span {
+  font-size: 0.68rem;
+  font-weight: 500;
+}
 
 .cart-badge {
   position: absolute;
   top: -5px;
   right: -5px;
-  background: #FF4D4D;
-  color: white;
+  background: var(--accent-color);
+  color: #FFFFFF;
   font-size: 0.6rem;
   padding: 2px 6px;
   border-radius: 10px;
-  border: 2px solid var(--profile-card-bg);
+  border: 2px solid var(--card-bg);
+  font-weight: 700;
 }
 
-.nav-item.active { color: var(--profile-accent-color); }
+.nav-item.active { color: var(--accent-color); }
 
-/* Responsive Adjustments */
+/* ── RESPONSIVE ── */
 @media (min-width: 768px) {
   .profile-scroll-content {
     max-width: 600px;
     margin: 0 auto;
   }
   .profile-header {
-    padding: 1rem calc(50% - 280px); /* Adjust padding to match max-width */
+    padding: 1rem calc(50% - 280px);
   }
 }

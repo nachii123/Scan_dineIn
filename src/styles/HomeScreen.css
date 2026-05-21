@@ -1,3 +1,112 @@
+/* HomeScreen.css — Green Design System */
+
+/* ── Brand label (shown in locked session header) ── */
+.home-brand {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-color);
+  letter-spacing: -0.3px;
+}
+
+/* ── Locked session view ── */
+.home-session-locked {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.8rem;
+  gap: 0.6rem;
+  position: relative;
+}
+
+.hsl-pulse-ring {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-color);
+  opacity: 0.12;
+  animation: hslPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hslPulse {
+  0%, 100% { transform: scale(1);   opacity: 0.12; }
+  50%       { transform: scale(1.2); opacity: 0.04; }
+}
+
+.hsl-icon {
+  font-size: 3.6rem;
+  margin-bottom: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hsl-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin: 0;
+}
+
+.hsl-restaurant {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--text-color);
+  margin: 0.1rem 0 0;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.hsl-table-tag {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  background: var(--accent-bg);
+  padding: 4px 14px;
+  border-radius: 50px;
+  margin-top: 0.2rem;
+}
+
+.hsl-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1.6rem;
+}
+
+.hsl-btn-primary {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-mid, var(--accent-color)) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--accent-shadow);
+  transition: opacity 0.18s, transform 0.1s;
+}
+.hsl-btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+
+.hsl-btn-secondary {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.hsl-btn-secondary:active { background: var(--card-tint); }
+
 .home-container {
   display: flex;
   flex-direction: column;
@@ -7,7 +116,7 @@
   overflow: hidden;
 }
 
-/* Header Styles */
+/* ── HEADER ── */
 .home-header {
   position: sticky;
   top: 0;
@@ -17,7 +126,7 @@
   align-items: center;
   padding: 0.8rem 1.5rem;
   background-color: var(--card-bg);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   z-index: 100;
   width: 100%;
 }
@@ -39,8 +148,8 @@
   overflow: hidden;
 }
 
-.location-text { 
-  font-size: 0.95rem; 
+.location-text {
+  font-size: 0.95rem;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -48,69 +157,108 @@
   color: var(--text-color);
   min-width: 0;
 }
-.dropdown-arrow { font-size: 0.6rem; color: #FF4D4D; flex-shrink: 0; }
+
+.dropdown-arrow {
+  font-size: 0.6rem;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.location-detecting {
+  opacity: 0.6;
+  font-style: italic;
+  animation: location-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes location-pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
 
 .scan-btn {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background: #FF4D4D;
-  color: white;
+  background: var(--accent-color);
+  color: #FFFFFF;
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 50px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(255, 77, 77, 0.2);
+  box-shadow: 0 4px 12px var(--accent-shadow);
   flex-shrink: 0;
+  transition: filter 0.2s ease;
 }
+
+.scan-btn:hover { filter: brightness(1.08); }
 
 .scan-icon {
   font-size: 1.2rem;
   line-height: 1;
 }
+
 .scan-text { font-size: 0.75rem; }
 
-/* Content & Scrolling */
+/* ── CONTENT & SCROLLING ── */
 .home-scroll-content {
   flex: 1;
   overflow-y: auto;
-  padding: 1.5rem; /* Revert padding */
-  padding-bottom: 80px; /* Space for bottom nav */
+  padding: 1.5rem;
+  padding-bottom: 80px;
 }
 
-/* Greeting Section */
-.greeting-section h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
-.greeting-section p { color: #888; margin-bottom: 1.5rem; }
+/* ── GREETING ── */
+.greeting-section h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.2rem;
+  color: var(--text-color);
+}
 
-/* Search Bar */
-.search-container { margin-bottom: 2rem; } /* Revert margin */
+.greeting-section p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* ── SEARCH BAR ── */
+.search-container { margin-bottom: 2rem; }
+
 .search-bar {
   display: flex;
   align-items: center;
-  background: #f1f1f1; /* Revert background */
-  padding: 0.8rem 1rem; /* Revert padding */
-  border-radius: 12px; /* Revert border-radius */
+  background: var(--card-tint);
+  border: 1px solid var(--border-color);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
 }
-.dark-mode .search-bar { background: #2a2a2a; }
-.search-icon { /* Assuming there was an icon */ }
+
+.search-bar:focus-within {
+  border-color: var(--accent-color);
+}
+
 .search-bar input {
   background: transparent;
   border: none;
-  margin-left: 0.5rem; /* Revert margin */
+  margin-left: 0.5rem;
   flex: 1;
-  color: inherit; /* Revert color */
+  color: var(--text-color);
   outline: none;
-  /* font-size: unset; */ /* Revert font-size */
+  font-size: 0.95rem;
 }
 
-/* Horizontal Scrolling Utilities - Now becoming vertical/responsive */
+.search-bar input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* ── HORIZONTAL SCROLL SECTIONS ── */
 .horizontal-section {
   overflow-x: auto;
   margin: 0 -1.5rem 2rem -1.5rem;
   padding: 0 1.5rem;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
 }
+
 .horizontal-section::-webkit-scrollbar { display: none; }
 
 .scroll-wrapper {
@@ -119,7 +267,7 @@
   gap: 1rem;
 }
 
-/* Banner Cards - Now responsive */
+/* ── BANNER CARDS ── */
 .banner-card {
   min-width: 280px;
   height: 140px;
@@ -128,98 +276,204 @@
   display: flex;
   align-items: center;
   color: white;
-  flex-shrink: 0; /* Prevent shrinking below content */
+  flex-shrink: 0;
 }
+
 .banner-info h3 { font-size: 1.5rem; margin-bottom: 0.2rem; }
+
 .banner-btn {
   margin-top: 1rem;
   background: white;
-  color: black;
+  color: var(--accent-color);
   border: none;
   padding: 0.4rem 1rem;
   border-radius: 6px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.8rem;
+  cursor: pointer;
 }
 
-/* Categories - Now responsive */
+/* ── CATEGORIES ── */
 .category-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
   min-width: 70px;
+  cursor: pointer;
 }
+
 .category-icon-box {
   width: 60px;
   height: 60px;
-  background: #f8f8f8;
+  background: var(--card-tint);
+  border: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
   border-radius: 18px;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
-.dark-mode .category-icon-box { background: #2a2a2a; }
 
-/* Restaurant Cards */
+.category-item:hover .category-icon-box {
+  border-color: var(--accent-color);
+  background: var(--accent-bg);
+}
+
+.category-item .category-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── RESTAURANT CARDS ── */
 .section-container { margin-bottom: 2rem; }
+
 .section-header {
   display: flex;
   justify-content: space-between;
-  align-items: center; /* Revert align-items */
+  align-items: center;
   margin-bottom: 1rem;
 }
-.see-all { background: none; border: none; color: #FF4D4D; font-weight: 600; }
+
+.section-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.see-all {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
 
 .restaurant-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
 .restaurant-card {
   background: var(--card-bg);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
 }
+
+.restaurant-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+}
+
 .card-image-wrapper { position: relative; height: 180px; }
 .card-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
 .restaurant-tag {
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   padding: 0.3rem 0.6rem;
   border-radius: 6px;
   font-size: 0.7rem;
   font-weight: 700;
-  color: black;
+  color: var(--accent-color);
 }
+
 .card-details { padding: 1rem; }
 .card-main-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
-.card-main-row h3 { font-size: 1.1rem; }
-.delivery-info { font-size: 0.85rem; color: #777; }
+.card-main-row h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-color); }
+.delivery-info { font-size: 0.85rem; color: var(--text-secondary); }
 
-/* Bottom Nav */
+/* ── BOOK DINE-IN BANNER ── */
+.book-dinein-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-mid) 100%);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 2rem;
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 4px 16px var(--accent-shadow);
+  transition: filter 0.2s ease;
+}
+
+.book-dinein-banner:hover { filter: brightness(1.06); }
+
+.book-dinein-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.book-dinein-label {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.book-dinein-sub {
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+.book-dinein-arrow {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* ── BOTTOM NAV ── */
 .bottom-nav {
   position: fixed;
   bottom: 0;
   width: 100%;
   display: flex;
   justify-content: space-around;
-  background: var(--card-bg); /* Revert background */
+  background: var(--card-bg);
   padding: 0.8rem 0;
-  border-top: 1px solid #eee; /* Revert border */
+  border-top: 1px solid var(--border-color);
+  z-index: 200;
 }
-.dark-mode .bottom-nav { border-top-color: #333; }
+
 .nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   font-size: 0.65rem;
-  color: #888; /* Revert color */
+  color: var(--text-secondary);
   gap: 2px;
+  position: relative;
+  cursor: pointer;
 }
-.nav-item.active { color: #FF4D4D; }
 
-/* Responsive Adjustments */
+.nav-item.active { color: var(--accent-color); }
+
+.nav-item span {
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+/* ── CART BADGE ── */
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent-color);
+  color: #FFFFFF;
+  font-size: 0.6rem;
+  padding: 2px 5px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 2px solid var(--card-bg);
+}
+
+/* ── RESPONSIVE ── */
 @media (min-width: 768px) {
   .home-scroll-content {
     max-width: 600px;

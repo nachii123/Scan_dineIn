@@ -1,0 +1,162 @@
+/* PaxInputModal.css — Guest count bottom sheet */
+
+.pax-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: paxFadeIn 0.2s ease;
+}
+
+@keyframes paxFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.pax-sheet {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 24px 24px 0 0;
+  padding: 1.2rem 1.8rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  animation: paxSlideUp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-top: 1px solid var(--border-color);
+}
+
+@keyframes paxSlideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.pax-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 2px;
+  margin-bottom: 0.3rem;
+}
+
+.pax-icon { font-size: 2.6rem; }
+
+.pax-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.pax-table-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.pax-restaurant-name {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.pax-table-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  background: var(--accent-bg);
+  padding: 3px 12px;
+  border-radius: 50px;
+}
+
+.pax-question {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0.3rem 0 0;
+  text-align: center;
+}
+
+/* ── Stepper ── */
+.pax-stepper {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0.4rem 0 0;
+}
+
+.pax-step-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--card-tint);
+  color: var(--text-color);
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1;
+}
+
+.pax-step-btn:not(:disabled):active {
+  background: var(--accent-bg);
+  border-color: var(--accent-color);
+}
+
+.pax-step-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pax-count {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--text-color);
+  min-width: 3.2rem;
+  text-align: center;
+  line-height: 1;
+}
+
+.pax-count-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: -0.3rem 0 0.3rem;
+}
+
+.pax-error {
+  font-size: 0.82rem;
+  color: #e74c3c;
+  text-align: center;
+  margin: 0;
+  background: rgba(231, 76, 60, 0.08);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.pax-confirm-btn {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-mid, var(--accent-color)) 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--accent-shadow);
+  transition: opacity 0.18s ease, transform 0.1s ease;
+  margin-top: 0.3rem;
+}
+
+.pax-confirm-btn:active  { transform: scale(0.98); }
+.pax-confirm-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
